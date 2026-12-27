@@ -1,0 +1,74 @@
+# Built application files
+*.apk
+*.aab
+*.apks
+
+# Files for the JVM target
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+app/build/
+
+# Gradle files
+.gradle/
+buildCache/
+
+# Local configuration files (SDK path, local signing)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# Signatures & Keystores
+/keystore/
+
+# IDE files (IntelliJ / Android Studio)
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetSelector.xml
+.idea/appInsightsSettings.xml
+.idea/codeStyles/
+.idea/shelf/
+.idea/compiler.xml
+.idea/inspectionProfiles/Project_Default.xml
+*.iml
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Cloudflare Worker & Node.js
+worker/node_modules/
+worker/dist/
+worker/.wrangler/
+.wrangler/
+worker/.dev.vars
+.env
+.env.*
+!.env.example
+*.log
+
+# Database backups & local data dumps (Containing PII / sensitive business data)
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+!schema.sql
+
+# Artifacts & Temporary logs
+.artifacts/
+.kotlin/

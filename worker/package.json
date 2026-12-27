@@ -1,0 +1,14 @@
+{
+  "name": "abirami-paper-stores-api",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cloudflare Worker REST API for ABIRAMI PAPER STORES connected to Cloudflare D1",
+  "main": "src/index.js",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "wrangler": "^3.100.0"
+  }
+}

@@ -1,0 +1,113 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function getUserRole() {
+      return isAuth() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? getUserData().role
+        : 'USER';
+    }
+
+    function isAdmin() {
+      return isAuth() && getUserRole() == 'ADMIN';
+    }
+
+    function isStaff() {
+      return isAuth() && (getUserRole() == 'STAFF' || getUserRole() == 'ADMIN');
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isTryingToChangeRole() {
+      return request.resource.data.role != resource.data.role;
+    }
+
+    function isTryingToChangeActiveStatus() {
+      return request.resource.data.isActive != resource.data.isActive;
+    }
+
+    // User management rules
+    match /users/{userId} {
+      allow read: if isAuth();
+      allow create: if isAuth() && (isOwner(userId) || isAdmin());
+      allow update: if isAuth() && (
+        isAdmin() ||
+        (isOwner(userId) && !isTryingToChangeRole() && !isTryingToChangeActiveStatus())
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Paper inventory items rules (Protected stock fields & restricted deletion)
+    match /items/{itemId} {
+      allow read: if isAuth();
+      allow create: if isStaff() &&
+        request.resource.data.shopStock >= 0 &&
+        request.resource.data.godownStock >= 0 &&
+        request.resource.data.openingShopStock >= 0 &&
+        request.resource.data.openingGodownStock >= 0;
+      allow update: if isStaff() &&
+        request.resource.data.shopStock >= 0 &&
+        request.resource.data.godownStock >= 0;
+      allow delete: if isAdmin();
+    }
+
+    // Categories rules
+    match /categories/{catId} {
+      allow read: if isAuth();
+      allow write: if isStaff();
+    }
+
+    // Brands rules
+    match /brands/{brandId} {
+      allow read: if isAuth();
+      allow write: if isStaff();
+    }
+
+    // Units rules
+    match /units/{unitId} {
+      allow read: if isAuth();
+      allow write: if isStaff();
+    }
+
+    // Transactions rules
+    match /transactions/{txnId} {
+      allow read: if isAuth();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    // Transaction Counters rules
+    match /transaction_counters/{counterId} {
+      allow read: if isAuth();
+      allow write: if isStaff();
+    }
+
+    // Audit logs rules
+    match /audit_logs/{logId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update, delete: if false;
+    }
+
+    // Notification logs rules
+    match /notification_logs/{logId} {
+      allow read, write: if isAuth();
+    }
+
+    // Shared board items rules
+    match /shared_items/{itemId} {
+      allow read: if isAuth();
+      allow write: if isAuth();
+    }
+  }
+}

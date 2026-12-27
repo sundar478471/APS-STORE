@@ -1,0 +1,24 @@
+# APS STOCK — Final End-to-End Walkthrough & QA Summary
+
+## Overview
+We have completed a rigorous, production-level quality assurance audit and end-to-end verification of the **APS STOCK** Android application across all 29 phases.
+
+### Major Deliverables & Fixes Completed:
+1. **End-to-End Push Notification System:**
+   - Implemented FCM push notifications (`InventoryFCMService`), notification channel (`inventory_alerts`), and runtime permission handling (`POST_NOTIFICATIONS` on Android 13+).
+   - Server-side atomic daily deduplication (`itemId_alertType_yyyyMMdd` in Asia/Kolkata IST timezone) guaranteeing exactly **1 Low Stock** and **1 Out of Stock** notification per item per calendar day.
+   - Tapping notifications opens APS STOCK and navigates directly to the target item detail screen (`ItemDetailScreen`).
+2. **Date From / To Filtering:**
+   - Empty date filters correctly return **ALL available data** (`0L` to `Long.MAX_VALUE`).
+   - Inclusive range boundaries (`>= From 00:00:00` and `<= To 23:59:59.999`) ensure correct transaction matching.
+3. **Comprehensive Global Search:**
+   - Searches across all transaction details, item names, SKUs, remarks, reference IDs, categories, quantities, and timestamps.
+4. **Sunlight-Optimized Dark Mode & UI Contrast:**
+   - Upgraded Dark Mode semantics (`DarkSemanticColors`, `DarkColorScheme`) for absolute legibility under bright outdoor sunlight and maximum brightness.
+5. **Release Build & Verification:**
+   - Clean build, unit tests passing, and release APK assembled successfully:
+     [app-release.apk](file:///C:/Users/sunda/AndroidStudioProjects/ABIRAMIPAPERSTORES/app/build/outputs/apk/release/app-release.apk)
+
+### QA Artifacts Produced:
+- [qa_report_final.artifact.md](file:///C:/Users/sunda/AndroidStudioProjects/ABIRAMIPAPERSTORES/app/build/outputs/apk/release/app-release.apk) (linked in QA summary)
+- Fully updated source code and release APK.

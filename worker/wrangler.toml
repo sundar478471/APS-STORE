@@ -1,0 +1,8 @@
+name = "abirami-paper-stores-api"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aps-stock-db"
+database_id = "9efe0738-d811-4f37-8df3-bb1fa6484d4b"
