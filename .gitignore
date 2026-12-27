@@ -51,16 +51,24 @@ ehthumbs.db
 Thumbs.db
 Desktop.ini
 
+# Environment variables, secrets & Cloudflare Worker local configs
+.env
+.env.*
+!.env.example
+**/ .env
+**/ .env.*
+worker/.env
+worker/.env.*
+worker/.dev.vars
+.dev.vars
+*.dev.vars
+*.log
+
 # Cloudflare Worker & Node.js
 worker/node_modules/
 worker/dist/
 worker/.wrangler/
 .wrangler/
-worker/.dev.vars
-.env
-.env.*
-!.env.example
-*.log
 
 # Database backups & local data dumps (Containing PII / sensitive business data)
 *.sql
